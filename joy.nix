@@ -1,7 +1,21 @@
 { config, pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     fastfetch
-    (anki.withAddons [ (callPackage ./yukogurafu.nix {}) ])
+    (let
+      anki' = anki.withAddons [
+        (callPackage ./yukogurafu.nix {})
+        (callPackage ./spoken-words.nix {})
+      ];
+    in
+    symlinkJoin {
+      name = "anki-with-multimedia";
+      paths = [ anki' ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/anki \
+          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ qt6.qtmultimedia ]}
+      '';
+    })
     typst
     lynx
     libqalculate

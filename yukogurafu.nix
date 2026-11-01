@@ -6,12 +6,12 @@
 }:
 anki-utils.buildAnkiAddon (finalAttrs: {
   pname = "yukogurafu";
-  version = "21cb6be";
+  version = "ea26452";
   src = fetchFromGitHub {
     owner = "0edk";
     repo = "yukogurafu";
     rev = finalAttrs.version;
-    hash = "sha256-TJhr/uj4E7CJyZlTH12c3EdvmpPfRr0h0JXsquJcYsY=";
+    hash = "sha256-+WGnXJNiXgTN0YLeCKHKm3oroAojWS3Kl8E+8bR2Pok=";
     fetchSubmodules = true;
   };
   meta = {
