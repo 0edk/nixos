@@ -5,6 +5,7 @@
       anki' = anki.withAddons [
         (callPackage ./yukogurafu.nix {})
         (callPackage ./spoken-words.nix {})
+        (callPackage ./hanenbachi.nix {})
       ];
     in
     symlinkJoin {
