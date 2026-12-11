@@ -6,6 +6,7 @@
         (callPackage ./yukogurafu.nix {})
         (callPackage ./spoken-words.nix {})
         (callPackage ./hanenbachi.nix {})
+        (callPackage ./keydebug.nix {})
       ];
     in
     symlinkJoin {

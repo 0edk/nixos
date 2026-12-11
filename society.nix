@@ -6,5 +6,6 @@
     (sc-im.override { xlsSupport = true; })
     neomutt
     zathura
+    kdePackages.kolourpaint
   ];
 }
