@@ -1,7 +1,7 @@
 # adapted from hugosenari/nixos-config
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
   outputs = { self, nixpkgs, ... }: {
     nixosConfigurations.shouteinda = nixpkgs.lib.nixosSystem {
